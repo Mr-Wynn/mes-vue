@@ -84,8 +84,14 @@
                 <el-form-item label="产线" prop="productLine" >
                     <el-input v-model="form.productLine.lineName" class="handle-input mr10" :disabled="true"></el-input>
                 </el-form-item>
-                <el-form-item label="额定电压"><el-input v-model="form.voltage"></el-input></el-form-item>
-                <el-form-item label="预售价格"><el-input v-model="form.price"></el-input></el-form-item>
+
+                <el-form-item
+                        v-for="(item, index) in productList"
+                        :key="index"
+                        :label="item.productModel">
+                    <el-input v-model="form.productsNum[item.productModel]" class="handle-select mr10" ></el-input>
+                </el-form-item>
+
             </el-form>
             <span slot="footer" class="dialog-footer">
                 <el-button @click="editVisible = false">取 消</el-button>
@@ -271,7 +277,7 @@
                             }else {
                                 this.$message.error(res.data.message);
                             }
-console.log(222222222222222222222);
+
                         })
                     })
                     .catch(() => {});
