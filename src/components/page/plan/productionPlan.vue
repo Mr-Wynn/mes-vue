@@ -270,7 +270,7 @@
                 })
                     .then(() => {
 
-                        this.$axios.get('/api/product/delete?id='+row.id).then(res=>{
+                        this.$axios.post('/api/plan/deletePlan',row).then(res=>{
                             if(res.data.code==="200"){
                                 this.$message.success(res.data.message);
                                 this.getData();
@@ -280,7 +280,9 @@
 
                         })
                     })
-                    .catch(() => {});
+                    .catch(() => {
+                        this.$message.error("删除失败");
+                    });
             },
             // 保存编辑
             saveEdit() {
