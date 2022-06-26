@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <!-- 添加弹出框 -->
+        <!-- 修改弹出框 -->
         <el-dialog title="修改产品工序" :visible.sync="editVisible" width="30%">
 
             <el-form label-width="95px">
