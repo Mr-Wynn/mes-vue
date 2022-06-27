@@ -41,6 +41,11 @@ export default new Router({
                     meta: { title: '生产任务' }
                 },
                 {
+                    path: '/scheduling',
+                    component: () => import(/* webpackChunkName: "dashboard" */ '../components/page/plan/scheduling.vue'),
+                    meta: { title: '生产调度' }
+                },
+                {
                     path: '/gongchang',
                     component: () => import(/* webpackChunkName: "dashboard" */ '../components/page/gongchang.vue'),
                     meta: { title: '工厂' }

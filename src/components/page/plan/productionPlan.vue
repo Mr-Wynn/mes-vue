@@ -165,7 +165,6 @@
                     accept=".xlsx"
                     ref="upload"
                     action="/api/plan/updatePlan"
-                    :on-remove="handleRemove"
                     :file-list="fileList"
                     :on-exceed="handleExceed"
                     :on-success="handleSuccess"
@@ -362,11 +361,18 @@
             },
             //返回成功的钩子
             handleSuccess(response, file, fileList){
+
                 this.$message.success("导入成功");
+                this.$refs.upload.clearFiles();
+                this.importVisible=false;
+                this.getData();
             },
             //返回失败的钩子
             handleError(err, file, fileList){
                 this.$message.error("导入失败");
+                this.$refs.upload.clearFiles();
+                this.importVisible=false;
+                this.getData();
             },
 
             //选择两个文件时报错
@@ -384,13 +390,7 @@
                 }else if (this.$refs.upload.uploadFiles.length===0) {
                     this.$message.warning("请选择要上传的文件")
                 }else {
-                    try{
-                        this.$refs.upload.submit();
-                    }finally {
-                        this.$refs.upload.clearFiles();
-                        this.editVisible=false;
-                    }
-
+                    this.$refs.upload.submit();
                 }
             },
             // 保存添加
