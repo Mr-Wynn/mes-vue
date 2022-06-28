@@ -60,7 +60,7 @@
 
             <div class="container">
                 <el-steps :active="8" simple class="step" v-for="row in 4">
-                    <el-step :title="item" icon="el-icon-s-flag" v-for="item in 8">{{item}}</el-step>
+                    <el-step :title="schedule['product'+((row-1)*8+item)].productModel" icon="el-icon-s-flag" v-for="item in 8"></el-step>
                 </el-steps>
             </div>
         </div>
@@ -81,7 +81,13 @@
                 },
                 productLine:[],
                 productList:[],
-                tableData: []
+                tableData: [],
+                schedule:{
+                    product1:{},product2:{},product3:{},product4:{},product5:{},product6:{},product7:{},product8:{},
+                    product9:{},product10:{},product11:{},product12:{},product13:{},product14:{},product15:{},product16:{},
+                    product17:{},product18:{},product19:{},product20:{},product21:{},product22:{},product23:{},product24:{},
+                    product25:{},product26:{},product27:{},product28:{},product29:{},product30:{},product31:{},product32:{},
+                }
             }
         },
         created() {
@@ -120,7 +126,7 @@
                     }
                 })
             },
-            //获取数据
+            //获取当日生产任务
             getData() {
 
                 if (JSON.stringify(this.query.productLine)==='{}'){
@@ -129,9 +135,10 @@
                     this.$message.warning("请选择生产日期");
                 }else {
 
+                    //加载当日生产任务
                     this.$axios({
                         method:"post",
-                        url:"/api/plan/scheduling",
+                        url:"/api/plan/search",
                         data:{
                             productLine:this.query.productLine,
                             produceDate:this.query.produceDate
@@ -139,15 +146,33 @@
                     }).then(res =>{
                         if (res.data.code==='200') {
                             this.tableData=res.data.data;
+                            this.getSchedule();
                         }else if(res.data.code==='504'){
-                            this.$message.warning(res.data.message);
+                            this.$message.warning(res.data.message)
                         }else {
-                            this.$message.error(res.data.message);
+                            this.$message.error(res.data.message)
                         }
                     });
-
                 }
-
+            },
+            getSchedule(){
+                //加载生产顺序
+                this.$axios({
+                    method:"post",
+                    url:"/api/plan/scheduling",
+                    data:{
+                        productLine:this.query.productLine,
+                        produceDate:this.query.produceDate
+                    }
+                }).then(res =>{
+                    if (res.data.code==='200') {
+                        this.schedule=res.data.data;
+                    }else if(res.data.code==='504'){
+                        this.$message.warning(res.data.message)
+                    }else {
+                        this.$message.error(res.data.message)
+                    }
+                });
             }
         }
     }
