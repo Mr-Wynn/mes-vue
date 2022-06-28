@@ -10,7 +10,7 @@
         <div class="container">
             <div class="handle-box">
 
-                <el-date-picker v-model="query.produceDate" placeholder="生产日期" type="month" class="handle-input mr10" ></el-date-picker>
+                <el-date-picker v-model="query.produceDate" placeholder="生产日期"  class="handle-input mr10" ></el-date-picker>
 
                 <el-select v-model="query.productLine" value-key="id" class="handle-input mr10" >
                     <el-option
@@ -21,24 +21,16 @@
                     </el-option>
                 </el-select>
 
-                <el-button type="primary" icon="el-icon-search" @click="handleSearch">搜索</el-button>
-                <!--        增加记录        -->
+                <el-button type="primary" icon="el-icon-search" @click="getData">搜索</el-button>
 
-                <el-button type="primary" icon="el-icon-zoom-in" @click="handleAdd">添加</el-button>
-                <el-button icon="el-icon-download" @click="exportExcel">导出</el-button>
-                <el-button type="danger" icon="el-icon-delete" class="handle-del mr10" @click="delAllSelection">批量删除</el-button>
-                <el-button icon="el-icon-upload" @click="handleImport">导入</el-button>
             </div>
             <el-table
                     :data="tableData"
                     border
                     class="table"
                     id="out-table"
-                    ref="multipleTable"
                     header-cell-class-name="table-header"
-                    @selection-change="handleSelectionChange"
             >
-                <el-table-column type="selection" width="55" align="center"></el-table-column>
 
                 <el-table-column type="index" width="55" align="center" label="序号"></el-table-column>
                 <el-table-column prop="produceDate" align="center" label="生产日期" ></el-table-column>
@@ -54,142 +46,145 @@
                     </template>
                 </el-table-column>
 
-
                 <el-table-column label="操作"  align="center">
                     <template slot-scope="scope">
                         <el-button
                                 type="text"
                                 icon="el-icon-edit"
                                 @click="handleEdit(scope.$index, scope.row)"
-                        >编辑</el-button>
-                        <el-button
-                                type="text"
-                                icon="el-icon-delete"
-                                class="red"
-                                @click="handleDelete(scope.row)"
-                        >删除</el-button>
+                        >计算</el-button>
                     </template>
                 </el-table-column>
 
             </el-table>
-            <div class="pagination">
-                <el-pagination
-                        background
-                        layout="total, prev, pager, next"
-                        :current-page="query.pageIndex"
-                        :page-size="query.pageSize"
-                        :total="pageTotal"
-                        @current-change="handlePageChange"
-                        align="center"
-                ></el-pagination>
+
+            <div class="container">
+                <el-steps :active="8" simple class="step" v-for="row in 4">
+                    <el-step :title="item" icon="el-icon-s-flag" v-for="item in 8">{{item}}</el-step>
+                </el-steps>
             </div>
         </div>
 
-        <!-- 编辑弹出框 -->
-        <el-dialog title="编辑" :visible.sync="editVisible" width="30%">
-            <el-form ref="form" :model="form" :rules="rules" label-width="95px">
-                <el-form-item label="生产日期" prop="produceDate" >
-                    <el-input v-model="form.produceDate" class="handle-input mr10" :disabled="true"></el-input>
-                </el-form-item>
 
-                <el-form-item label="产线" prop="productLine" >
-                    <el-input v-model="form.productLine.lineName" class="handle-input mr10" :disabled="true"></el-input>
-                </el-form-item>
 
-                <el-form-item
-                        v-for="(item, index) in productList"
-                        :key="index"
-                        :label="item.productModel">
-                    <el-input v-model="form.productsNum[item.productModel]" class="handle-select mr10" ></el-input>
-                </el-form-item>
-
-            </el-form>
-            <span slot="footer" class="dialog-footer">
-                <el-button @click="editVisible = false">取 消</el-button>
-                <el-button type="primary" @click="saveEdit">确 定</el-button>
-            </span>
-        </el-dialog>
-        <!-- 添加弹出框 -->
-        <el-dialog title="添加" :visible.sync="addVisible" width="30%">
-            <el-form ref="form" :model="form" :rules="rules" label-width="95px">
-                <el-form-item label="生产日期" prop="produceDate" >
-                    <el-date-picker
-                            v-model="form.produceDate"
-                            type="date"
-                            placeholder="选择日期"
-                            class="handle-input mr10">
-                    </el-date-picker>
-                </el-form-item>
-
-                <el-form-item label="产线" prop="productLine" >
-                    <el-select v-model="form.productLine" value-key="id" class="handle-input mr10" >
-                        <el-option
-                                v-for="item in productLine"
-                                :key="item.id"
-                                :label="item.lineName"
-                                :value="item">
-                        </el-option>
-                    </el-select>
-                </el-form-item>
-                <el-form-item
-                        v-for="(item, index) in productList"
-                        :key="index"
-                        :label="item.productModel">
-                    <el-input v-model="form.productsNum[item.productModel]" class="handle-select mr10" ></el-input>
-                </el-form-item>
-
-            </el-form>
-            <span slot="footer" class="dialog-footer">
-                <el-button @click="addVisible = false">取 消</el-button>
-                <el-button type="primary" @click="saveAdd">确 定</el-button>
-            </span>
-        </el-dialog>
-
-        <!--导入生产计划-->
-        <el-dialog title="导入生产计划" :visible.sync="importVisible" width="30%">
-
-            <el-form label-width="95px">
-
-                <el-form-item label="计划时间">
-                    <el-date-picker
-                            v-model="query.produceDate"
-                            type="month"
-                            placeholder="选择日期">
-                    </el-date-picker>
-                </el-form-item>
-
-            </el-form>
-            <el-upload
-                    class="upload-demo"
-                    accept=".xlsx"
-                    ref="upload"
-                    action="/api/plan/updatePlan"
-                    :file-list="fileList"
-                    :on-exceed="handleExceed"
-                    :on-success="handleSuccess"
-                    :on-error="handleError"
-                    :limit="1"
-                    :data="{produceDate:query.produceDate}"
-                    :auto-upload="false">
-                <i class="el-icon-upload"></i>
-                <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-            </el-upload>
-
-            <div  class="el-upload__tip" style="margin-bottom: -40px">只能上传xlsx文件,且原有生产计划将被修改</div>
-            <span slot="footer" class="dialog-footer">
-                <el-button @click="importVisible = false">取 消</el-button>
-                <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">上传到服务器</el-button>
-            </span>
-        </el-dialog>
     </div>
 </template>
 
 <script>
     export default {
-        name: "scheduling"
+        name: "scheduling",
+        data(){
+            return{
+                query: {
+                    productLine:{},
+                    produceDate:'',
+                },
+                productLine:[],
+                productList:[],
+                tableData: []
+            }
+        },
+        created() {
+            this.getProduceDate();
+            this.getProduct();
+
+
+        },
+        methods: {
+            getProduceDate(){
+                var now = new Date();
+                this.query.produceDate = now;
+            },
+            //查询产线下拉列表
+            getProductLine() {
+                this.$axios.get('/api/productLine/selectAll').then(res => {
+                    if (res.data.code !== '200') {
+                        this.$message.error(res.data.message);
+                    } else {
+                        this.productLine = res.data.data;
+                        this.query.productLine = res.data.data[0];
+                        this.getData();
+                    }
+
+                })
+            },
+
+            //获取产品
+            getProduct() {
+                this.$axios.get('/api/product/selectAll').then((res) => {
+                    if (res.data.code !== "200") {
+                        this.$message.error(res.data.message);
+                    } else {
+                        this.productList = res.data.data;
+                        this.getProductLine();
+                    }
+                })
+            },
+            //获取数据
+            getData() {
+
+                if (JSON.stringify(this.query.productLine)==='{}'){
+                    this.$message.warning("请选择生产产线");
+                }else if(this.query.produceDate===''){
+                    this.$message.warning("请选择生产日期");
+                }else {
+
+                    this.$axios({
+                        method:"post",
+                        url:"/api/plan/scheduling",
+                        data:{
+                            productLine:this.query.productLine,
+                            produceDate:this.query.produceDate
+                        }
+                    }).then(res =>{
+                        if (res.data.code==='200') {
+                            this.tableData=res.data.data;
+                        }else if(res.data.code==='504'){
+                            this.$message.warning(res.data.message);
+                        }else {
+                            this.$message.error(res.data.message);
+                        }
+                    });
+
+                }
+
+            }
+        }
     }
 </script>
 
 <style scoped>
+    .handle-box {
+        margin-bottom: 20px;
+    }
 
+    .handle-select {
+        width: 120px;
+    }
+
+    .handle-search{
+        width: 300px;
+        display: inline-block;
+    }
+
+    .handle-input {
+        width: 200px;
+        display: inline-block;
+    }
+    .table {
+        width: 100%;
+        font-size: 14px;
+    }
+    .red {
+        color: #ff0000;
+    }
+    .mr10 {
+        margin-right: 10px;
+    }
+    .step{
+        margin-top: 10px;
+        margin-bottom: 10px;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
 </style>
