@@ -10,7 +10,7 @@
         <div class="container">
             <div class="handle-box">
 
-                <el-date-picker v-model="query.produceDate" placeholder="生产日期"  class="handle-input mr10" ></el-date-picker>
+                <el-date-picker v-model="query.produceDate" type="date" placeholder="生产日期"  class="handle-input mr10" ></el-date-picker>
 
                 <el-select v-model="query.productLine" value-key="id" class="handle-input mr10" >
                     <el-option
@@ -51,16 +51,19 @@
                         <el-button
                                 type="text"
                                 icon="el-icon-edit"
-                                @click="handleEdit(scope.$index, scope.row)"
+                                @click="calculation(scope.row)"
+                                :style="{ display:buttonCal }"
                         >计算</el-button>
+                        <el-tag type="warning" :style="{ display:waitCal }">计算中...</el-tag>
+                        <el-tag type="success" :style="{ display:successCal }">已计算</el-tag>
                     </template>
                 </el-table-column>
 
             </el-table>
 
-            <div class="container">
-                <el-steps :active="8" simple class="step" v-for="row in 4">
-                    <el-step :title="schedule['product'+((row-1)*8+item)].productModel" icon="el-icon-s-flag" v-for="item in 8"></el-step>
+            <div class="container" v-loading="loading">
+                <el-steps  simple class="step" :active="8" finish-status=" process" v-for="row in 4">
+                    <el-step :title="schedule['product'+((row-1)*8+item)].productModel" icon="el-icon-star-off"  v-for="item in 8"></el-step>
                 </el-steps>
             </div>
         </div>
@@ -82,6 +85,10 @@
                 productLine:[],
                 productList:[],
                 tableData: [],
+                loading: false,
+                waitCal:'none',
+                successCal:'',
+                buttonCal:'none',
                 schedule:{
                     product1:{},product2:{},product3:{},product4:{},product5:{},product6:{},product7:{},product8:{},
                     product9:{},product10:{},product11:{},product12:{},product13:{},product14:{},product15:{},product16:{},
@@ -97,6 +104,20 @@
 
         },
         methods: {
+            calculation(row){
+                this.$axios.post('/api/plan/calculation',row).then(res => {
+                    if (res.data.code === '200') {
+                        this.$message.error(res.data.message);
+                    } else {
+                        this.loading=true;
+                        //将状态设置为正在计算状态
+                        this.successCal='none';
+                        this.waitCal='';
+                        this.buttonCal='none';
+                    }
+
+                })
+            },
             getProduceDate(){
                 var now = new Date();
                 this.query.produceDate = now;
@@ -128,7 +149,6 @@
             },
             //获取当日生产任务
             getData() {
-
                 if (JSON.stringify(this.query.productLine)==='{}'){
                     this.$message.warning("请选择生产产线");
                 }else if(this.query.produceDate===''){
@@ -138,7 +158,7 @@
                     //加载当日生产任务
                     this.$axios({
                         method:"post",
-                        url:"/api/plan/search",
+                        url:"/api/plan/searchOnePlan",
                         data:{
                             productLine:this.query.productLine,
                             produceDate:this.query.produceDate
@@ -148,8 +168,11 @@
                             this.tableData=res.data.data;
                             this.getSchedule();
                         }else if(res.data.code==='504'){
+                            this.loading=true;
+                            this.tableData=res.data.data;
                             this.$message.warning(res.data.message)
                         }else {
+                            this.loading=true;
                             this.$message.error(res.data.message)
                         }
                     });
@@ -167,10 +190,30 @@
                 }).then(res =>{
                     if (res.data.code==='200') {
                         this.schedule=res.data.data;
+                        this.loading=false;
+                        //将状态设置为已计算状态
+                        this.successCal='';
+                        this.waitCal='none';
+                        this.buttonCal='none';
+
                     }else if(res.data.code==='504'){
+                        this.$message.warning(res.data.message);
+                        this.loading=true;
+                        //将状态设置为 点击计算
+                        this.successCal='none';
+                        this.waitCal='none';
+                        this.buttonCal='';
+                    }else if(res.data.code==='505'){
+                        this.loading=true;
+                        //将状态设置为正在计算状态
+                        this.successCal='none';
+                        this.waitCal='';
+                        this.buttonCal='none';
                         this.$message.warning(res.data.message)
-                    }else {
-                        this.$message.error(res.data.message)
+                    }
+                    else {
+                        this.$message.error(res.data.message);
+                        this.loading=true;
                     }
                 });
             }
@@ -183,15 +226,6 @@
         margin-bottom: 20px;
     }
 
-    .handle-select {
-        width: 120px;
-    }
-
-    .handle-search{
-        width: 300px;
-        display: inline-block;
-    }
-
     .handle-input {
         width: 200px;
         display: inline-block;
@@ -199,9 +233,6 @@
     .table {
         width: 100%;
         font-size: 14px;
-    }
-    .red {
-        color: #ff0000;
     }
     .mr10 {
         margin-right: 10px;
@@ -212,4 +243,5 @@
         padding-left: 40px;
         padding-right: 40px;
     }
+
 </style>
