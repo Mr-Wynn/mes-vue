@@ -106,7 +106,7 @@
         methods: {
             calculation(row){
                 this.$axios.post('/api/plan/calculation',row).then(res => {
-                    if (res.data.code === '200') {
+                    if (res.data.code !== '200') {
                         this.$message.error(res.data.message);
                     } else {
                         this.loading=true;
@@ -114,6 +114,7 @@
                         this.successCal='none';
                         this.waitCal='';
                         this.buttonCal='none';
+                        this.$message.warning(res.data.message);
                     }
 
                 })
