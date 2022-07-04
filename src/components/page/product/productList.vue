@@ -17,6 +17,7 @@
                 <el-button icon="el-icon-download" @click="exportExcel">导出</el-button>
                 <el-button type="danger" icon="el-icon-delete" class="handle-del mr10" @click="delAllSelection">批量删除</el-button>
 
+
             </div>
             <el-table
                     :data="tableData"

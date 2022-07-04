@@ -21,13 +21,13 @@ export default new Router({
                     meta: { title: '系统首页' }
                 },
                 {
-                    path: '/shanggangjilu',
-                    component: () => import(/* webpackChunkName: "dashboard" */ '../components/page/shanggangjilu.vue'),
+                    path: '/man-hour',
+                    component: () => import(/* webpackChunkName: "dashboard" */ '../components/page/procedure/man-hour.vue'),
                     meta: { title: '上岗记录' }
                 },
                 {
-                    path: '/gongdanweihu',
-                    component: () => import(/* webpackChunkName: "dashboard" */ '../components/page/gongdanweihu.vue'),
+                    path: '/bom',
+                    component: () => import(/* webpackChunkName: "dashboard" */ '../components/page/product/bom.vue'),
                     meta: { title: '工单维护' }
                 },
                 {
@@ -254,7 +254,7 @@ export default new Router({
                 },
                 {
                     path: '/procedure',
-                    component: () => import(/* webpackChunkName: "donate" */ '../components/page/product/procedure.vue'),
+                    component: () => import(/* webpackChunkName: "donate" */ '../components/page/procedure/procedure.vue'),
                     meta: { title: '产品工序' }
                 },
                 {

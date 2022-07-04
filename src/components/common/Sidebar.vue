@@ -88,7 +88,8 @@ export default {
                             title: '读卡器'
                         }
                     ]
-                },{
+                },
+                {
                     icon: 'el-icon-lx-copy',
                     index: 'productionPlan',
                     title: '生产计划',
@@ -130,43 +131,22 @@ export default {
                     ]
               },
 
+                {
+                    icon: 'el-icon-lx-copy',
+                    index: '',
+                    title: '工艺管理',
+                    subs:[
+                        {
+                            index:'man-hour',
+                            title:'工时管理',
 
-              {
-                icon: 'el-icon-lx-copy',
-                index: 'achievement',
-                title: '绩效管理',
-                subs: [
-
-                  {
-                    index: 'Performance report',
-                    title: '绩效报表',
-                    subs: [
-                      {
-                        index: 'cuthead_workStation',
-                        title: '去头工站',
-                      },
-                      {
-                        index: 'cutpiece_workStation',
-                        title: '切片工站',
-                      },
-                      {
-                        index:"prick_workStation",
-                        title: "挑刺工站",
-                      }
+                        },{
+                            index:'procedure',
+                            title:'工艺流程图'
+                        }
                     ]
-                  },
-                  {
-                    index: 'performance',
-                    title: '绩效参数配置'
-                  },
-                  {
-                    index: 'Relationship',
-                    title: '绩效参数与工站的关系'
-                  },
+                },
 
-                ]
-
-                  },
 
                 {
                     icon: 'el-icon-lx-copy',
@@ -233,15 +213,9 @@ export default {
                             index:'productList',
                             title:'产品列表'
                         },{
-                            index:'procedure',
-                            title:'产品工序'
-                        },{
-                            index:'qc_abnormal_process',
-                            title:'异常工序检测'
-                        },{
-                            index:'log_cutpiecequalitytestingrecords',
-                            title:'切片质量检测'
-                        }
+                            index:'bom',
+                            title:'BOM基础资料'
+                        },
                     ]
                 },
                 {
