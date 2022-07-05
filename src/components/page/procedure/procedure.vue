@@ -49,7 +49,7 @@
             <el-upload
                     class="upload-demo"
                     ref="upload"
-                    action="/api/product/updateProcedure"
+                    action="/api/procedure/updateProcedure"
                     :file-list="fileList"
                     :on-exceed="handleExceed"
                     :on-success="handleSuccess"
@@ -105,7 +105,7 @@
         methods: {
             //导出文件
             exportExcel(){
-                this.$axios.get('/api/product/exportProcedure?model='+this.productModel, {
+                this.$axios.get('/api/procedure/exportProcedure?model='+this.productModel, {
                     responseType: 'blob',
                 }).then(response => {
                     const conent = response.data;
@@ -168,7 +168,7 @@
                 if(this.productModel===''){
                     this.$message.warning("请选择要查看的产品型号");
                 }else {
-                    this.$axios.get('/api/product/download?model='+this.productModel, {
+                    this.$axios.get('/api/procedure/download?model='+this.productModel, {
                         responseType: 'arraybuffer',
                     }).then(({data}) => {
                         docx.renderAsync(data, this.$refs.file) // 获取到biob文件流，进行渲染到页面预览

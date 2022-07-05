@@ -133,7 +133,7 @@ export default {
 
                 {
                     icon: 'el-icon-lx-copy',
-                    index: '',
+                    index: 'procedure',
                     title: '工艺管理',
                     subs:[
                         {
@@ -179,32 +179,11 @@ export default {
                     ]
                   }
                 ]
-                }
+                },
 
 
 
-
-                ,
-              {
-                    icon: 'el-icon-lx-copy',
-                    index: 'gygl',
-                    title: '工艺管理',
-                    subs:[
-                        {
-                            index:'tec_process',
-                            title:'工序维护'
-                        },{
-                            index:'tec_flow',
-                            title:'工艺流程维护'
-                        },{
-                            index:'tec_flow_process',
-                            title:'工艺流程与工序关系'
-                        },{
-                            index:'tec_process_station',
-                            title:'工序与工站关系'
-                        }
-                    ]
-                },{
+                {
                     icon: 'el-icon-lx-copy',
                     index: 'productManage',
                     title: '产品管理',

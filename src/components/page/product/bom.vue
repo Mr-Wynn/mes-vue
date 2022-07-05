@@ -10,7 +10,7 @@
         </div>
         <div class="container">
             <div class="handle-box">
-                <el-input v-model="query.productModel" placeholder="输入产品型号查询" class="handle-input mr10"></el-input>
+                <el-input v-model="query.name" placeholder="输入物料名称" class="handle-input mr10"></el-input>
                 <el-button type="primary" icon="el-icon-search" @click="handleSearch">搜索</el-button>
                 <!--        增加记录        -->
                 <el-button type="primary" icon="el-icon-zoom-in" @click="handleAdd">添加产品</el-button>
@@ -22,9 +22,7 @@
                     border
                     class="table"
                     id="out-table"
-                    ref="multipleTable"
                     header-cell-class-name="table-header"
-                    @selection-change="handleSelectionChange"
                     row-key="id"
                     :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
             >
@@ -33,13 +31,13 @@
                 <el-table-column type="index" width="55" align="center" label="序号"></el-table-column>
                 <el-table-column prop="name" align="center" label="物料" width="250"></el-table-column>
                 <el-table-column prop="num" align="center" label="数量" width="80" ></el-table-column>
-                <el-table-column prop="describe" align="center" label="描述" ></el-table-column>
+                <el-table-column prop="content" align="center" label="描述" ></el-table-column>
                 <el-table-column label="操作"  align="center" width="200">
                     <template slot-scope="scope">
                         <el-button
                                 type="text"
                                 icon="el-icon-folder-add"
-                                @click="handleEdit(scope.$index, scope.row)"
+                                @click="handleBomChild(scope.$index, scope.row)"
                         >添加</el-button>
                         <el-button
                                 type="text"
@@ -74,7 +72,7 @@
             <el-form ref="form" :model="form" label-width="95px">
                 <el-form-item label="物料"><el-input v-model="form.name"></el-input></el-form-item>
                 <el-form-item label="数量" ><el-input v-model="form.num"></el-input></el-form-item>
-                <el-form-item label="描述" ><el-input v-model="form.describe"></el-input></el-form-item>
+                <el-form-item label="描述" ><el-input v-model="form.content"></el-input></el-form-item>
             </el-form>
             <span slot="footer" class="dialog-footer">
                 <el-button @click="editVisible = false">取 消</el-button>
@@ -86,7 +84,7 @@
             <el-form ref="form" :model="form" label-width="95px">
                 <el-form-item label="物料"><el-input v-model="form.name"></el-input></el-form-item>
                 <el-form-item label="数量" ><el-input v-model="form.num"></el-input></el-form-item>
-                <el-form-item label="描述" ><el-input v-model="form.describe"></el-input></el-form-item>
+                <el-form-item label="描述" ><el-input v-model="form.content"></el-input></el-form-item>
             </el-form>
             <span slot="footer" class="dialog-footer">
                 <el-button @click="addVisible = false">取 消</el-button>
@@ -105,16 +103,14 @@
         data() {
             return {
                 query: {
-                    productModel:'',
+                    name:'',
                     pageIndex: 1,
                     pageSize: 10
                 },
                 tableData: [],
-                multipleSelection: [],
                 addVisible: false,
                 editVisible: false,
                 pageTotal: 0,
-                flag:0,
                 form: {},
                 idx: -1,
 
@@ -125,44 +121,6 @@
             this.getData();
         },
         methods: {
-
-            //批量删除
-            delAllSelection(){
-                const length = this.multipleSelection.length;
-                if (length===0){
-                    this.$message.warning("请选择要删除的产品");
-                }else {
-
-                    this.$confirm('确定要删除吗？', '提示', {
-                        type: 'warning'
-                    })
-                        .then(() => {
-                            for (let i = 0; i < length; i++) {
-
-                                this.$axios.get('/api/product/delete?id=' + this.multipleSelection[i].id).then((res) => {
-                                    if (res.data.code !== "200") {
-                                        this.flag = 1;
-                                    }
-                                    this.getData();
-                                });
-
-                            }
-
-                            if (this.flag === 1) {
-                                this.$message.error("删除失败");
-                            } else {
-                                this.$message.success("删除成功");
-                            }
-
-                        })
-                        .catch(() => {
-                        });
-                }
-            },
-
-            handleSelectionChange(val) {
-                this.multipleSelection = val;
-            },
 
             //获取数据
             getData() {
@@ -187,7 +145,7 @@
             // 删除操作
             handleDelete(row) {
                 // 二次确认删除
-                this.$confirm('确定要删除吗？', '提示', {
+                this.$confirm('你将删除该物料及其子目录', '提示', {
                     type: 'warning'
                 })
                     .then(() => {
@@ -206,10 +164,9 @@
             },
             // 保存编辑
             saveEdit() {
-                console.log(this.form);
 
                 this.editVisible = false;
-                this.$axios.post('/api/product/edit',this.form).then(res=>{
+                this.$axios.post('/api/product/editBom',this.form).then(res=>{
                     if(res.data.code==="200"){
                         this.$message.success(res.data.message);
                         this.getData();
@@ -222,7 +179,7 @@
             },
             // 保存添加
             saveAdd() {
-
+                console.log(this.form);
                 this.addVisible = false;
                 this.$axios.post('/api/product/bomAdd',this.form).then(res=>{
                     if(res.data.code==='200'){
@@ -237,7 +194,7 @@
             },
             // 触发搜索按钮
             handleSearch() {
-                this.$axios.get('/api/product/search?productModel='+this.query.productModel).then(res =>{
+                this.$axios.get('/api/product/searchBom?name='+this.query.name).then(res =>{
                     if (res.data.code!=='200') {
                         this.$message.error(res.data.message);
                     }else {
@@ -260,6 +217,10 @@
             //添加操作
             handleAdd() {
                 this.addVisible = true;
+            },//添加操作
+            handleBomChild(index, row) {
+                this.addVisible = true;
+                this.form.fatherId = row.id;
             },
             exportExcel () {
                 /* out-table关联导出的dom节点  */

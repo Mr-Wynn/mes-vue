@@ -23,12 +23,12 @@ export default new Router({
                 {
                     path: '/man-hour',
                     component: () => import(/* webpackChunkName: "dashboard" */ '../components/page/procedure/man-hour.vue'),
-                    meta: { title: '上岗记录' }
+                    meta: { title: '工时清单' }
                 },
                 {
                     path: '/bom',
                     component: () => import(/* webpackChunkName: "dashboard" */ '../components/page/product/bom.vue'),
-                    meta: { title: '工单维护' }
+                    meta: { title: 'bom清单' }
                 },
                 {
                     path: '/dingdanxinxi',
