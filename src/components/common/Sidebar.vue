@@ -64,33 +64,6 @@ export default {
                 },
                 {
                     icon: 'el-icon-lx-copy',
-                    index: 'tabs',
-                    title: '设备基础资料',
-                    subs: [
-                        {
-                            index: 'b1',
-                            title: '安卓PAD'
-                        },
-                        {
-                            index: 'b2',
-                            title: '电子秤'
-                        },
-                        {
-                            index: 'b3',
-                            title: '条码打印机'
-                        },
-                        {
-                            index: 'b4',
-                            title: '红外对射枪'
-                        },
-                        {
-                            index: 'b5',
-                            title: '读卡器'
-                        }
-                    ]
-                },
-                {
-                    icon: 'el-icon-lx-copy',
                     index: 'productionPlan',
                     title: '生产计划',
                   subs: [
@@ -101,35 +74,9 @@ export default {
                     {
                       index: 'scheduling',
                       title: '生产调度'
-                    },
-                    {
-                      index: 'statistical',
-                      title: '完成统计'
                     }
                   ]
                 },
-              {
-                    icon: 'el-icon-lx-copy',
-                    index: 'Bom',
-                    title: 'BOM基础资料',
-                    subs: [
-                        {
-                            index: 'SourceList',
-                            title: '原料库存清单'
-                        },{
-                            index: 'BOM_Product',
-                            title: '产品'
-                        },
-                        {
-                            index: 'BOM_Bom',
-                            title: 'BOM物料'
-                        },
-                        {
-                            index: 'BOM_Details',
-                            title: 'BOM物料详情'
-                        }
-                    ]
-              },
 
                 {
                     icon: 'el-icon-lx-copy',
@@ -146,41 +93,6 @@ export default {
                         }
                     ]
                 },
-
-
-                {
-                    icon: 'el-icon-lx-copy',
-                    index: 'shengchanguanli',
-                    title: '生产管理',
-                subs: [
-                  {
-                    index: 'gongzuoxinxi',
-                    title: '员工工作信息',
-                    subs: [
-                      {
-                        index: 'shanggangjilu',
-                        title: '上岗记录',
-                      },
-
-                    ]
-                  },
-                  {
-                    index: 'gongdanguanli',
-                    title: '工单管理',
-                    subs: [
-                      {
-                        index: 'dingdanxinxi',
-                        title: '订单信息',
-                      },
-                      {
-                        index:"gongdanweihu" ,
-                        title: "工单维护",
-                      }
-                    ]
-                  }
-                ]
-                },
-
 
 
                 {
@@ -205,18 +117,8 @@ export default {
                             index: 'equipReport',
                             title: '设备台账'
                         },{
-                            index: 'equipMaintenancePlan',
-                            title: '设备保养计划'
-                        },{
-                            index: 'equipRepairPerson',
-                            title: '设备报修派工记录'
-                        },{
                             index: 'equipError',
                             title: '设备故障上报'
-                        },
-                        {
-                            index: 'equipRepair',
-                            title: '设备故障记录'
                         }
                     ]
                 }

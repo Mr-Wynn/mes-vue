@@ -129,7 +129,7 @@
         },
         created() {
             this.getProduct();
-            this.fin
+            this.findTT();
         },
         methods: {
             //更新设备节拍
