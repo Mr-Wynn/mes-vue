@@ -429,7 +429,7 @@
             handleSearch() {
                 this.$axios({
                     method:"post",
-                    url:"/api/plan/search",
+                    url:"http://localhost:8000/search",
                     data:{
                         productLine:this.query.productLine,
                         produceDate:this.query.produceDate

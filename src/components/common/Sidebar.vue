@@ -121,7 +121,22 @@ export default {
                             title: '设备故障上报'
                         }
                     ]
-                }
+                },
+                {
+                    icon: 'el-icon-lx-copy',
+                    index: 'order',
+                    title: '订单管理',
+                    subs:[
+                        {
+                            index:'order',
+                            title:'订单列表'
+                        },{
+                            index:'orderException',
+                            title:'异常订单'
+                        },
+                    ]
+                },
+
                 // ,{
                 //     icon: 'el-icon-lx-copy',
                 //     index: 'tabs',

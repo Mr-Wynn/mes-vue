@@ -26,7 +26,6 @@
                     <el-progress :percentage="parseFloat((wait*100/all)).toFixed(1)" color="#42b983"></el-progress>待加工
                     <el-progress :percentage="parseFloat((bad*100/all)).toFixed(1)" color="#f1e05a"></el-progress>故障中
                     <el-progress :percentage="parseFloat((run*100/all)).toFixed(1)"></el-progress>运行中
-<!--                    <el-progress :percentage="5.9" color="#f56c6c"></el-progress>切片-->
                 </el-card>
             </el-col>
 
@@ -37,8 +36,8 @@
                             <div class="grid-content grid-con-1">
                                 <i class="el-icon-lx-people grid-con-icon"></i>
                                 <div class="grid-cont-right">
-                                    <div class="grid-num">{{donenum}}</div>
-                                    <div>完成订单</div>
+                                    <div class="grid-num">{{num}}</div>
+                                    <div>本季度订单</div>
                                 </div>
                             </div>
                         </el-card>
@@ -48,8 +47,8 @@
                             <div class="grid-content grid-con-2">
                                 <i class="el-icon-lx-notice grid-con-icon"></i>
                                 <div class="grid-cont-right">
-                                    <div class="grid-num">{{doingnum}}</div>
-                                    <div>进行订单</div>
+                                    <div class="grid-num">{{donenum}}</div>
+                                    <div>交货订单</div>
                                 </div>
                             </div>
                         </el-card>
@@ -66,44 +65,14 @@
                         </el-card>
                     </el-col>
                 </el-row>
-                <el-card shadow="hover" style="height:403px;">
+                <el-card shadow="always" style="height:403px;">
                     <div slot="header" class="clearfix">
                         <span>通知</span>
+                        <el-button style="float: right; padding: 3px 0;font-min-size: 20px" type="text" v-if="hasAuth('notice:add')" @click="addNotice">添加</el-button>
                     </div>
-                    <el-table :show-header="false" :data="todoList" style="width:100%;">
-<!--                        <el-table-column width="40">-->
-<!--                            <template slot-scope="scope">-->
-<!--                                <el-checkbox v-model="scope.row.status"></el-checkbox>-->
-<!--                            </template>-->
-<!--                        </el-table-column>-->
-                        <el-table-column>
-                            <template slot-scope="scope">
-                                <div class="todo-item" >
-                                    <a style="color: #2d8cf0">
-                                        {{scope.row.equipLocString}}
-                                    </a>的
-                                    <span style="color: #2d8cf0">
-                                        {{scope.row.equipTypeString}}
-                                    </span>，编号
-                                    <span style="color: #2d8cf0">
-                                        {{scope.row.equipNo}}
-                                    </span>，在
-                                    <span style="color: #2d8cf0">
-                                        {{scope.row.createDateString}}
-                                    </span>报修，现在的状态是
-                                    <span style="color: #2d8cf0">
-                                        {{scope.row.statusString}}
-                                    </span>
-                                </div>
-                            </template>
-                        </el-table-column>
-<!--                        <el-table-column width="60">-->
-<!--                            <template>-->
-<!--                                <i class="el-icon-edit"></i>-->
-<!--                                <i class="el-icon-delete"></i>-->
-<!--                            </template>-->
-<!--                        </el-table-column>-->
-                    </el-table>
+                    <div v-for="o in this.notice" :key="o" class="text item" @click="board(o)"  >
+                      <div  class="demo"> {{ o.head }} </div>
+                    </div>
                 </el-card>
             </el-col>
         </el-row>
@@ -119,6 +88,29 @@
                 </el-card>
             </el-col>
         </el-row>
+
+
+
+        <!-- 编辑弹出框 -->
+        <el-dialog title="添加内容" :visible.sync="noticeVisible" width="30%" >
+            <el-form ref="form" :model="form" :rules="rules" label-width="95px">
+
+                <el-form-item label="标题" prop="head" >
+                    <el-input v-model="form.head" class="handle-input mr10" ></el-input>
+                </el-form-item>
+
+
+                <el-form-item label="内容" prop="content"  >
+                    <el-input type="textarea" v-model="form.content" class="handle-input mr10"></el-input>
+                </el-form-item>
+
+
+            </el-form>
+            <span slot="footer" class="dialog-footer">
+                <el-button @click="noticeVisible = false">取 消</el-button>
+                <el-button type="primary" @click="saveNotice">确 定</el-button>
+            </span>
+        </el-dialog>
     </div>
 </template>
 
@@ -137,11 +129,16 @@ export default {
             bad:0,
             run:0,
             wait:0,
-            // name: localStorage.getItem('ms_username'),
+            num:0,
+            donenum:0,
+            excnums:0,
+            notice:[],
             todoList: [],
+            form:{},
             data: [
 
             ],
+            noticeVisible:false,
             options: {
                 type: 'bar',
                 title: {
@@ -161,29 +158,12 @@ export default {
                 title: {
                     text: '产品需求'
                 },
-                labels: ['金龙鱼产线', '鱿鱼丝产线', '金枪鱼产线', '马哈鱼产线'],
-                datasets: [
-                    {
-                        label: '电子秤',
-                        data: [1, 2, 3, 4, 5]
-                    },
-                    {
-                        label: '读卡器',
-                        data: [1, 4, 3, 2, 1]
-                    },
-                    {
-                        label: '条码打印机',
-                        data: [5, 6, 1, 3, 2]
-                    },
-                    {
-                        label: '安卓PAD',
-                        data: [5, 6, 1, 3, 2]
-                    },
-                    {
-                        label: '红外对射枪',
-                        data: [5, 6, 1, 3, 2]
-                    }
-                ]
+                labels: [],
+                datasets: []
+            },
+
+            rules:{
+                head: [{ required: true, message: '请输入通知标题', trigger: 'blur' }],
             }
         };
     },
@@ -192,20 +172,32 @@ export default {
     },
     computed: {
         role() {
-            return this.userType === 1 ? '超级管理员' : '普通用户';
+            let role;
+            console.log(this.userType)
+            if(this.userType === 1){
+                role="超级管理员"
+            }else if(this.userType === 2){
+                role="计划管理员"
+            }else if(this.userType === 3){
+                role="工艺管理员"
+            }else if(this.userType === 4){
+                role="设备管理员"
+            }
+
+            return role;
         },
         imgUrl: function () {
             return this.photo;
         },
-        excnums: function () {
-            return localStorage.getItem("excnums")
-        },
-        doingnum: function () {
-            return localStorage.getItem("doingnum")
-        },
-        donenum: function () {
-            return localStorage.getItem("donenum")
-        },
+        // excnums: function () {
+        //     return sessionStorage.getItem("excnums")
+        // },
+        // num: function () {
+        //     return sessionStorage.getItem("num")
+        // },
+        // donenum: function () {
+        //     return sessionStorage.getItem("donenum")
+        // },
 
         all() {
             return this.wait+this.run+this.bad
@@ -221,59 +213,56 @@ export default {
                 this.run=res.data.data.run;
                 this.bad=res.data.data.bad;
             }
-            // this.todoList = res.data;
 
-            // this.toString();
-        })
+        });
         this.getordernums();
         this.frashdata();
         this.ChartData1();
         this.ChartData2();
+        this.getNotice();
     },
     methods: {
-        toString(){
-            const length = this.todoList.length;
-            this.all = length;
-            for (let i = 0; i < length; i++) {
-                this.todoList[i].equipTypeString = "3";
-                if(this.todoList[i].equipType=="0001")
-                    this.todoList[i].equipTypeString="电子秤";
-                else if(this.todoList[i].equipType=="0002")
-                    this.todoList[i].equipTypeString="读卡器";
-                else if(this.todoList[i].equipType=="0003")
-                    this.todoList[i].equipTypeString="条码打印机";
-                else if(this.todoList[i].equipType=="0004")
-                    this.todoList[i].equipTypeString="安卓PAD";
-                else if(this.todoList[i].equipType=="0005")
-                    this.todoList[i].equipTypeString="红外对射枪";
-                var buytime = new Date(this.todoList[i].createDate);
-                var month= buytime.getMonth()+1;
-                this.todoList[i].createDateString = buytime.getFullYear()+"年"+month+"月"+buytime.getDate()+"日"+buytime.getHours()+"时"+buytime.getMinutes()+"分";
+        board(o) {
+            console.log(o);
+            this.$alert(o.content, '通知', {
+                confirmButtonText: '确定',
+                callback: action => {
 
-                if(this.todoList[i].status=="0001")
-                {
-                    this.will = this.will+1;
-                    this.todoList[i].statusString="未派工";
                 }
-                else if(this.todoList[i].status=="0002")
-                {
-                    this.todoList[i].statusString="维修中";
-                    this.ing = this.ing+1;
+            });
+        },
+        getNotice(){
+            this.$axios.get('/api/sysUser/selectNotice').then(res=>{
+                if (res.data.code==="200"){
+                    console.log(res.data.data);
+                    this.notice=res.data.data;
+                } else {
+                    this.$message.error(res.data.message);
                 }
-                else if(this.todoList[i].status=="0003")
-                {
-                    this.ed = this.ed+1;
-                    this.todoList[i].statusString="已完工";
+            });
+        },
+
+        addNotice(){
+            this.noticeVisible = true;
+        },
+
+        saveNotice(){
+            this.$axios.post('/api/sysUser/addNotice',this.form).then(res=>{
+                this.noticeVisible=false;
+                if (res.data.code==="200"){
+                    this.$message.success(res.data.message);
+                    this.getNotice();
+                } else {
+                    this.$message.error(res.data.message);
                 }
-                if(this.todoList[i].equipLoc=="0001")
-                    this.todoList[i].equipLocString="金龙鱼产线";
-                else if(this.todoList[i].equipLoc=="0002")
-                    this.todoList[i].equipLocString="鱿鱼丝产线";
-                else if(this.todoList[i].equipLoc=="0003")
-                    this.todoList[i].equipLocString="金枪鱼产线";
-                else if(this.todoList[i].equipLoc=="0004")
-                    this.todoList[i].equipLocString="马哈鱼产线";
-            }
+                this.form=[];
+            });
+        },
+
+        hasAuth(perm) {
+            var authority = this.$store.state.menus.permList;
+
+            return authority.indexOf(perm) > -1
         },
         changeDate() {
             const now = new Date().getTime();
@@ -283,7 +272,7 @@ export default {
             });
         },
         frashdata(){
-            var obj=JSON.parse(localStorage.getItem("userInfo"));
+            var obj=JSON.parse(sessionStorage.getItem("userInfo"));
             this.loginIp = obj.loginIp;
             var logintime = new Date(obj.loginDate);
             var month= logintime.getMonth()+1;
@@ -294,15 +283,15 @@ export default {
         },
         getordernums(){
             this.$axios.get('/api/orders/excNum').then(res=>{
-                localStorage.setItem('excnums', res.data.data);
+                this.excnums=res.data.data;
 
-            })
-            this.$axios.get('/api/orders/doingNum').then(res=>{
-                localStorage.setItem('doingnum', res.data.data);
-            })
+            });
+            this.$axios.get('/api/orders/num').then(res=>{
+                this.num=res.data.data;
+            });
             this.$axios.get('/api/orders/doneNum').then(res=>{
-                localStorage.setItem('donenum', res.data.data);
-            })
+                this.donenum=res.data.data;
+            });
         },
         ChartData1() {
             this.$axios.get('/api/plan/ChartData1').then(res=>{
@@ -452,4 +441,9 @@ export default {
     width: 100%;
     height: 300px;
 }
+
+
+.demo:hover{width:100%;background: #ffe4e8
+}
+
 </style>

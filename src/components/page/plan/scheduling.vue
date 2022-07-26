@@ -63,7 +63,7 @@
 
             <div class="container" v-loading="loading">
                 <el-steps  simple class="step" :active="8" finish-status=" process" v-for="row in 4">
-                    <el-step :title="schedule['product'+((row-1)*8+item)].productModel" icon="el-icon-star-off"  v-for="item in 8"></el-step>
+                    <el-step :title="schedule['product'+((row-1)*8+item)]" icon="el-icon-star-off"  v-for="item in 8"></el-step>
                 </el-steps>
             </div>
         </div>
@@ -88,10 +88,10 @@
                 successCal:'',
                 buttonCal:'none',
                 schedule:{
-                    product1:{},product2:{},product3:{},product4:{},product5:{},product6:{},product7:{},product8:{},
-                    product9:{},product10:{},product11:{},product12:{},product13:{},product14:{},product15:{},product16:{},
-                    product17:{},product18:{},product19:{},product20:{},product21:{},product22:{},product23:{},product24:{},
-                    product25:{},product26:{},product27:{},product28:{},product29:{},product30:{},product31:{},product32:{},
+                    product1:'',product2:'',product3:'',product4:'',product5:'',product6:'',product7:'',product8:'',
+                    product9:'',product10:'',product11:'',product12:'',product13:'',product14:'',product15:'',product16:'',
+                    product17:'',product18:'',product19:'',product20:'',product21:'',product22:'',product23:'',product24:'',
+                    product25:'',product26:'',product27:'',product28:'',product29:'',product30:'',product31:'',product32:'',
                 }
             }
         },

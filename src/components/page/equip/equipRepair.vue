@@ -61,16 +61,6 @@
                                 <el-dropdown-item @click.native="check(scope.$index, scope.row)">审查</el-dropdown-item>
                             </el-dropdown-menu>
                         </el-dropdown>
-                        <!--<el-button-->
-                                <!--type="text"-->
-                                <!--icon="el-icon-edit"-->
-                                <!--@click="handleEdit(scope.$index, scope.row)"-->
-                        <!--&gt;维修报告</el-button>-->
-                        <!--<el-button-->
-                                <!--type="text"-->
-                                <!--icon="el-icon-edit"-->
-                                <!--@click="handleEdit(scope.$index, scope.row)"-->
-                        <!--&gt;编辑</el-button>-->
                     </template>
                 </el-table-column>
             </el-table>
@@ -366,7 +356,7 @@ export default {
             this.$refs.addForm.validate(valid => {
                 if (valid) {
                     this.addVisible = false;
-                    this.addForm.reportPerson = JSON.parse(localStorage.getItem("userInfo")).name;
+                    this.addForm.reportPerson = JSON.parse(sessionStorage.getItem("userInfo")).name;
                     this.addForm.status="-1";
                     this.$axios.post('/api/equip/addEquipError',this.addForm).then(res=>{
                         if(res.data.code==='200'){

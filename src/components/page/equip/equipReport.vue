@@ -326,7 +326,6 @@
 
                         })
                     })
-                    .catch(() => {});
             },
             // 保存编辑
             saveEdit() {
@@ -342,7 +341,7 @@
                     }
 
                 });
-                this.$set(this.tableData, this.idx, this.form);
+
             },
             // 保存添加
             saveAdd() {

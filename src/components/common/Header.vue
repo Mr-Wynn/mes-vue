@@ -60,13 +60,13 @@ export default {
             fullscreen: false,
             name: 'linxin',
             message: 2,
-            name: 'dashboard',
+
             photo: '../../assets/img/img2.jpg'
         };
     },
     computed: {
         username() {
-            let username = localStorage.getItem('ms_username');
+            let username = sessionStorage.getItem('ms_username');
             return username ? username : this.name;
         },
         imgUrl: function () {
@@ -74,7 +74,7 @@ export default {
         }
     },
     created() {
-        var obj=JSON.parse(localStorage.getItem("userInfo"));
+        var obj=JSON.parse(sessionStorage.getItem("userInfo"));
         this.photo = require("../../assets/img/"+obj.photo);
         this.name = obj.name;
     },
@@ -82,12 +82,14 @@ export default {
         // 用户名下拉菜单选择事件
         handleCommand(command) {
             if (command == 'loginout') {
-                localStorage.removeItem('userInfo');
-                localStorage.removeItem('ms_username');
-                this.$router.push('/login');
-                this.$axios.get('/api/sysUser/logout').then(res =>{
+
+                this.$axios.get('/api/logout').then(res =>{
                     this.$message.success(`用户退出`);
+                    sessionStorage.clear();
+                    this.$store.commit("resetState");
+                    this.$router.push('/login');
                 })
+
             }
         },
         // 侧边栏折叠

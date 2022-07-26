@@ -169,8 +169,6 @@
                                 this.$message.success("删除成功");
                             }
 
-                        })
-                        .catch(() => {
                         });
                 }
             },
@@ -215,9 +213,9 @@
                                 this.$message.error(res.data.message);
                             }
 
-                        })
+                        });
                     })
-                    .catch(() => {});
+
             },
             // 保存编辑
             saveEdit() {

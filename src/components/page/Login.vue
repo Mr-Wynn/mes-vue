@@ -30,12 +30,13 @@
 <script>
 import request from "../../utils/request";
 
+
 export default {
     data: function() {
         return {
             param: {
-                login_name: 'admin',
-                password: 'admin',
+                login_name: 'user',
+                password: '111111',
             },
             rules: {
                 login_name: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
@@ -47,21 +48,22 @@ export default {
         submitForm() {
             this.$refs.login.validate(valid => {
                 if (valid) {
-                    this.$axios.post('/api/sysUser/login',this.param).then( res => {
-
+                    this.$axios.post('/api/login','username='+this.param.login_name+'&password='+this.param.password).then( res => {
                         console.log(res);
-                        if(res.data.code==200)
+                        if(res.data.code==="200")
                         {
                             this.$message.success('登录成功');
-                            localStorage.setItem('ms_username', this.param.login_name);
-                            localStorage.setItem('userInfo', JSON.stringify(res.data.data));
-                            // localStorage.setItem('login_date', res.login_date);
-                            // localStorage.setItem('login_ip', res.login_ip);
-                            // localStorage.setItem('photo', res.photo);
+                            const jwt = res.headers['authorization'];
+                            this.$store.commit('SET_TOKEN', jwt);
+                            sessionStorage.setItem('ms_username', this.param.login_name);
+                            sessionStorage.setItem('userInfo', JSON.stringify(res.data.data));
+                            // sessionStorage.setItem('login_date', res.login_date);
+                            // sessionStorage.setItem('login_ip', res.login_ip);
+                            // sessionStorage.setItem('photo', res.photo);
                             this.$router.push('/');
                         }
                         else
-                            this.$message.error('登陆失败');
+                            this.$message.error(res.data.message);
                     })
                 } else {
                     this.$message.error('请输入账号和密码');

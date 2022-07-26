@@ -76,6 +76,16 @@ export default new Router({
                     component: () => import(/* webpackChunkName: "donate" */ '../components/page/procedure/procedure.vue'),
                     meta: { title: '产品工序' }
                 },
+                {
+                    path: '/order',
+                    component: () => import(/* webpackChunkName: "donate" */ '../components/page/order/order.vue'),
+                    meta: { title: '订单列表' }
+                },
+                {
+                    path: '/orderException',
+                    component: () => import(/* webpackChunkName: "donate" */ '../components/page/order/orderException.vue'),
+                    meta: { title: '异常订单' }
+                },
 
             ]
         },
