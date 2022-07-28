@@ -166,6 +166,7 @@
                     ref="upload"
                     action="/api/plan/updatePlan"
                     :file-list="fileList"
+                    :headers="myHeaders"
                     :on-exceed="handleExceed"
                     :on-success="handleSuccess"
                     :on-error="handleError"
@@ -199,6 +200,7 @@
                     pageIndex: 1,
                     pageSize: 10
                 },
+                myHeaders: {Authorization: sessionStorage.getItem("token")},
                 fileList:{},
                 productLine:[],
                 productList:[],
@@ -429,7 +431,7 @@
             handleSearch() {
                 this.$axios({
                     method:"post",
-                    url:"http://localhost:8000/search",
+                    url:"/api/plan/search",
                     data:{
                         productLine:this.query.productLine,
                         produceDate:this.query.produceDate

@@ -51,6 +51,7 @@
                     ref="upload"
                     action="/api/procedure/updateProcedure"
                     :file-list="fileList"
+                    :headers="myHeaders"
                     :on-exceed="handleExceed"
                     :on-success="handleSuccess"
                     :on-error="handleError"
@@ -89,6 +90,7 @@
                 query: {
                     productModel:'',
                 },
+                myHeaders: {Authorization: sessionStorage.getItem("token")},
                 productModel:'',
                 fileList:{},
                 productList:[],

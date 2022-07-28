@@ -38,10 +38,10 @@
                         <i class="el-icon-caret-bottom"></i>
                     </span>
                     <el-dropdown-menu slot="dropdown">
-                        <a href="https://github.com/zengxiaochao/mes_vue" target="_blank">
+                        <a href="https://gitee.com/wen-luxing/mes-vue" target="_blank">
                             <el-dropdown-item>前端仓库</el-dropdown-item>
                         </a>
-                        <a href="https://github.com/zengxiaochao/production_mes" target="_blank">
+                        <a href="https://gitee.com/wen-luxing/mes-spring-boot" target="_blank">
                             <el-dropdown-item>后端仓库</el-dropdown-item>
                         </a>
                         <el-dropdown-item divided command="loginout">退出登录</el-dropdown-item>

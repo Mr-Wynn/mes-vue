@@ -1,28 +1,7 @@
 import axios from 'axios';
 import { Message } from 'element-ui';
 
-axios.defaults.timeout = 5000;//设置超时时间
-axios.interceptors.request.use(
-    config => {
 
-        config.headers.Authorization = sessionStorage.getItem("token");//把localStorage的token放在Authorization里
-
-        return config;
-    },
-    function(err) {
-        console.log(err);
-        return Promise.reject();
-    }
-);
-axios.interceptors.response.use(
-    response => {return response},
-    error => {
-        console.log(error.response.data.message);
-        Message.error(error.response.data.message);
-        return Promise.reject();
-
-    }
-);
 
 // const service = axios.create({
 //     // process.env.NODE_ENV === 'development' 来判断是否开发环境

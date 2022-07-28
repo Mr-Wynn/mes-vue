@@ -80,14 +80,15 @@
 
         </div>
 
-        <!--导入生产计划-->
-        <el-dialog title="导入生产计划" :visible.sync="importVisible" width="30%">
+
+        <el-dialog title="导入工时" :visible.sync="importVisible" width="30%">
 
             <el-upload
                     class="upload-demo"
                     accept=".xlsx"
                     ref="upload"
                     action="/api/procedure/importHour"
+                    :headers="myHeaders"
                     :file-list="fileList"
                     :on-exceed="handleExceed"
                     :on-success="handleSuccess"
@@ -119,6 +120,7 @@
                     pageIndex: 1,
                     pageSize: 10
                 },
+                myHeaders: {Authorization: sessionStorage.getItem("token")},
                 importVisible:false,
                 fileList:{},
                 pageTotal: 0,

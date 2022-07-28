@@ -13,7 +13,7 @@
 
                 <el-date-picker v-model="query.deadLine" placeholder="订单日期" type="month" class="handle-search mr10" ></el-date-picker>
                 <el-input v-model="query.company" placeholder="公司名称" class="handle-search mr10"></el-input>
-                <el-select v-model="query.product" value-key="id" class="handle-search mr10" >
+                <el-select v-model="query.product" value-key="id"  placeholder="产品型号" class="handle-search mr10" >
                     <el-option
                             v-for="item in productList"
                             :key="item.id"
@@ -44,8 +44,9 @@
                 <el-table-column prop="orderNum" align="center" label="订单号" ></el-table-column>
                 <el-table-column prop="product.productModel" align="center" label="加工产品" width="110"></el-table-column>
                 <el-table-column prop="number" align="center" label="数量" width="80"></el-table-column>
-                <el-table-column prop="createDate" align="center" label="下单日期" sortable ></el-table-column>
-                <el-table-column prop="deadLine" align="center" label="交货日期" sortable></el-table-column>
+                <el-table-column prop="createDate" align="center" label="下单日期" width="130px"  sortable ></el-table-column>
+                <el-table-column prop="deadLine" align="center" label="交货日期"  width="130px" sortable></el-table-column>
+                <el-table-column prop="status" align="center" :formatter="statusFormat" width="100px" label="状态"></el-table-column>
                 <el-table-column prop="company" align="center" label="客户" ></el-table-column>
                 <el-table-column label="操作"  align="center">
                     <template slot-scope="scope">
@@ -231,6 +232,7 @@
                     pageIndex: 1,
                     pageSize: 10
                 },
+
                 fileList:{},
                 productList:[],
                 tableData: [],
@@ -411,6 +413,18 @@
                 this.$refs.upload.clearFiles();
                 this.importVisible=false;
                 this.getData();
+            },
+
+            //tableData 翻译status
+            statusFormat(row, column){
+
+                if (row.status === '0') {
+                    return '未交货'
+                } else if (row.status === '1') {
+                    return '已交货'
+                } else if (row.status === '-1') {
+                    return '异常'
+                }
             },
 
             //选择两个文件时报错
